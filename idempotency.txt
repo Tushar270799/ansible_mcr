@@ -1,0 +1,21 @@
+definition - if we run some command again and again it will produce same result.
+
+non idempotent
+----------------------------------------------------
+root@server1:~/repo_mcr/ansible_mcr# mkdir dir1
+root@server1:~/repo_mcr/ansible_mcr# echo $?
+0
+root@server1:~/repo_mcr/ansible_mcr# mkdir dir1
+mkdir: cannot create directory ‘dir1’: File exists
+root@server1:~/repo_mcr/ansible_mcr# echo $?
+-----------------------------------------------------
+
+idempotent
+
+root@server1:~/repo_mcr/ansible_mcr# mkdir -p dir2
+root@server1:~/repo_mcr/ansible_mcr# echo $?
+0
+root@server1:~/repo_mcr/ansible_mcr# mkdir -p dir2
+root@server1:~/repo_mcr/ansible_mcr# echo $?
+0
+-----------------------------------------------------
